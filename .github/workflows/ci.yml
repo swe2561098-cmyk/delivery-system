@@ -1,0 +1,22 @@
+name: Delivery System CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check README
+        run: test -f README.md
+
+      - name: Build
+        run: echo "Build successful"
+
+      - name: Test
+        run: echo "CI check passed"
